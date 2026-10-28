@@ -1,0 +1,6 @@
+{
+  "extends": "./tsconfig.base.json",
+  "//": "Editor defaults only. Each workspace has its own tsconfig.json that extends tsconfig.base.json, and typechecking runs per-workspace via `bun run typecheck`.",
+  "files": [],
+  "exclude": ["node_modules", "**/node_modules", "**/generated"]
+}

@@ -1,0 +1,5 @@
+# Pin the linker so installs are reproducible.
+# Without this, Bun re-links the entire workspace whenever the default changes,
+# which looks exactly like "every install reinstalls everything".
+[install]
+linker = "isolated"
