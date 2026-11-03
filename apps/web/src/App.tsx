@@ -1,17 +1,15 @@
-// packages
+// Local Modules
+import { useSessionStore } from "@/hooks/use-session-store";
+
+// Packages
 import { useEffect } from "react";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 
-// components/pages/layouts
-import { Dashboard, Landing, SignIn, SignUp } from "@/pages";
-import { AuthLayout } from "@/layouts";
-
-// local modules
-import { useSessionStore } from "@/hooks/use-session-store";
-import { ProtectedRoute } from "./components/route-guards/protected-route";
-import MainLayout from "./layouts/main-layout";
-import { PublicRoute } from "./components/route-guards/public-route";
-import Profile from "./pages/profile";
+// Components/Pages/Layouts
+import { AuthLayout, MainLayout } from "@/layouts";
+import { PublicRoute } from "@/components/route-guards/public-route";
+import { Dashboard, Landing, Profile, SignIn, SignUp } from "@/pages";
+import { ProtectedRoute } from "@/components/route-guards/protected-route";
 
 export default function App() {
   const fetchSession = useSessionStore((s) => s.fetchSession);
@@ -40,6 +38,15 @@ export default function App() {
       ],
     },
     {
+      index: true,
+      path: "/",
+      element: (
+        <PublicRoute>
+          <Landing />
+        </PublicRoute>
+      ),
+    },
+    {
       path: "/",
       element: (
         <ProtectedRoute>
@@ -56,11 +63,6 @@ export default function App() {
           element: <Profile />,
         },
       ],
-    },
-    {
-      index: true,
-      path: "/",
-      element: <Landing />,
     },
   ]);
 

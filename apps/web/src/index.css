@@ -2,6 +2,7 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/geist";
+@plugin "tailwind-scrollbar-hide";
 
 /* @font-face {
   font-family: "Geist";
@@ -18,8 +19,7 @@
   font-style: normal;
   font-display: swap;
 } */
-
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark (&: is(.dark *));
 
 :root {
   --background: oklch(1 0 0);
@@ -202,9 +202,9 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground font-sans;
+    @apply bg-background text-foreground selection:bg-foreground selection:text-background font-sans;
   }
   html {
-    /* @apply; */
+    @apply scrollbar-none;
   }
 }

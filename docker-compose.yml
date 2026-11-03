@@ -1,223 +1,53 @@
 version: "3.9"
 
 services:
-  web:
-    build:
-      context: .
-      dockerfile: apps/web/Dockerfile
-    container_name: dfs-web
-    ports:
-      - "5173:5173"
-    environment:
-      VITE_API_URL: http://localhost:3000
-    depends_on:
-      api:
-        condition: service_started
-    restart: unless-stopped
-    networks:
-      - dfs-network
-
-  api:
-    build:
-      context: .
-      dockerfile: apps/api/Dockerfile
-    container_name: dfs-api
-    command: bun run --watch src/server.ts
-    ports:
-      - "3000:3000"
-    environment:
-      NODE_ENV: development
-      PORT: 3000
-      DATABASE_URL: postgresql://dfs:dfs_password@postgres:5432/dfs
-      REDIS_URL: redis://redis:6379
-      RUSTFS_ENDPOINT: http://rustfs:9000
-      RUSTFS_ACCESS_KEY: ${RUSTFS_ACCESS_KEY:-dfsadmin}
-      RUSTFS_SECRET_KEY: ${RUSTFS_SECRET_KEY:-dfsadmin_password}
-      RUSTFS_BUCKET: dfs
-    volumes:
-      - ./apps/api:/app/apps/api
-      - ./packages:/app/packages
-    depends_on:
-      postgres:
-        condition: service_healthy
-      redis:
-        condition: service_healthy
-      rustfs:
-        condition: service_started
-    restart: unless-stopped
-    networks:
-      - dfs-network
-
-  worker:
-    build:
-      context: .
-      dockerfile: apps/worker/Dockerfile
-    container_name: dfs-worker
-    command: bun run --watch src/index.ts
-    environment:
-      NODE_ENV: development
-      DATABASE_URL: postgresql://dfs:dfs_password@postgres:5432/dfs
-      REDIS_URL: redis://redis:6379
-      RUSTFS_ENDPOINT: http://rustfs:9000
-      RUSTFS_ACCESS_KEY: ${RUSTFS_ACCESS_KEY:-dfsadmin}
-      RUSTFS_SECRET_KEY: ${RUSTFS_SECRET_KEY:-dfsadmin_password}
-      RUSTFS_BUCKET: dfs
-      DATANODE_URLS: http://datanode-1:4001,http://datanode-2:4001,http://datanode-3:4001
-    volumes:
-      - ./apps/worker:/app/apps/worker
-      - ./packages:/app/packages
-      - upload-staging:/data/staging
-    depends_on:
-      postgres:
-        condition: service_healthy
-      redis:
-        condition: service_healthy
-      datanode-1:
-        condition: service_started
-      datanode-2:
-        condition: service_started
-      datanode-3:
-        condition: service_started
-    restart: unless-stopped
-    networks:
-      - dfs-network
-
-  datanode-1:
-    build:
-      context: .
-      dockerfile: apps/datanode/Dockerfile
-    container_name: dfs-datanode-1
-    command: bun run --watch src/server.ts
-    environment:
-      NODE_ENV: development
-      PORT: 4001
-      NODE_ID: node-1
-      RUSTFS_ENDPOINT: http://rustfs:9000
-      RUSTFS_ACCESS_KEY: ${RUSTFS_ACCESS_KEY:-dfsadmin}
-      RUSTFS_SECRET_KEY: ${RUSTFS_SECRET_KEY:-dfsadmin_password}
-      RUSTFS_BUCKET: dfs
-    ports:
-      - "4001:4001"
-    volumes:
-      - ./apps/datanode:/app/apps/datanode
-      - ./packages:/app/packages
-    depends_on:
-      rustfs:
-        condition: service_started
-    restart: unless-stopped
-    networks:
-      - dfs-network
-
-  datanode-2:
-    build:
-      context: .
-      dockerfile: apps/datanode/Dockerfile
-    container_name: dfs-datanode-2
-    command: bun run --watch src/server.ts
-    environment:
-      NODE_ENV: development
-      PORT: 4001
-      NODE_ID: node-2
-      RUSTFS_ENDPOINT: http://rustfs:9000
-      RUSTFS_ACCESS_KEY: ${RUSTFS_ACCESS_KEY:-dfsadmin}
-      RUSTFS_SECRET_KEY: ${RUSTFS_SECRET_KEY:-dfsadmin_password}
-      RUSTFS_BUCKET: dfs
-    ports:
-      - "4002:4001"
-    volumes:
-      - ./apps/datanode:/app/apps/datanode
-      - ./packages:/app/packages
-    depends_on:
-      rustfs:
-        condition: service_started
-    restart: unless-stopped
-    networks:
-      - dfs-network
-
-  datanode-3:
-    build:
-      context: .
-      dockerfile: apps/datanode/Dockerfile
-    container_name: dfs-datanode-3
-    command: bun run --watch src/server.ts
-    environment:
-      NODE_ENV: development
-      PORT: 4001
-      NODE_ID: node-3
-      RUSTFS_ENDPOINT: http://rustfs:9000
-      RUSTFS_ACCESS_KEY: ${RUSTFS_ACCESS_KEY:-dfsadmin}
-      RUSTFS_SECRET_KEY: ${RUSTFS_SECRET_KEY:-dfsadmin_password}
-      RUSTFS_BUCKET: dfs
-    ports:
-      - "4003:4001"
-    volumes:
-      - ./apps/datanode:/app/apps/datanode
-      - ./packages:/app/packages
-    depends_on:
-      rustfs:
-        condition: service_started
-    restart: unless-stopped
-    networks:
-      - dfs-network
-
   postgres:
-    image: postgres:17-alpine
-    container_name: dfs-postgres
+    image: postgres:latest
+    container_name: minidfs-postgres
     environment:
-      POSTGRES_USER: dfs
-      POSTGRES_PASSWORD: dfs_password
-      POSTGRES_DB: dfs
+      POSTGRES_USER: minidfs
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-minidfs_dev_password}
+      POSTGRES_DB: minidfs
     ports:
       - "5432:5432"
     volumes:
-      - postgres-data:/var/lib/postgresql/data
+      - ~/docker-volumes/postgres:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U dfs -d dfs"]
+      test: ["CMD-SHELL", "pg_isready -U minidfs -d minidfs"]
       interval: 5s
       timeout: 5s
       retries: 10
     restart: unless-stopped
-    networks:
-      - dfs-network
 
   redis:
-    image: redis:7-alpine
-    container_name: dfs-redis
+    image: redis:latest
+    container_name: minidfs-redis
     command: redis-server --appendonly yes
     ports:
       - "6379:6379"
     volumes:
-      - redis-data:/data
+      - ~/docker-volumes/redis:/data
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 5s
       timeout: 3s
       retries: 10
     restart: unless-stopped
-    networks:
-      - dfs-network
 
   rustfs:
     image: rustfs/rustfs:latest
-    container_name: dfs-rustfs
+    container_name: minidfs-rustfs
     environment:
-      RUSTFS_ACCESS_KEY: ${RUSTFS_ACCESS_KEY:-dfsadmin}
-      RUSTFS_SECRET_KEY: ${RUSTFS_SECRET_KEY:-dfsadmin_password}
+      RUSTFS_ACCESS_KEY: ${RUSTFS_ACCESS_KEY:-minidfsadmin}
+      RUSTFS_SECRET_KEY: ${RUSTFS_SECRET_KEY:-minidfsadmin_password}
     ports:
       - "9000:9000"
       - "9001:9001"
     volumes:
-      - rustfs-data:/data
+      - ~/docker-volumes/rustfs:/data
     restart: unless-stopped
-    networks:
-      - dfs-network
 
 volumes:
   postgres-data:
   redis-data:
   rustfs-data:
-  upload-staging:
-
-networks:
-  dfs-network:
-    driver: bridge

@@ -13,3 +13,12 @@ export type AuthErrorType = {
   status: number;
   statusText: string;
 } | null;
+
+export type SessionState = {
+  user_data: LoggedInUserType | null;
+  session: SessionType | null;
+  loading: boolean;
+  error: string | null;
+  fetchSession: () => Promise<void>;
+  clearSession: () => void;
+};

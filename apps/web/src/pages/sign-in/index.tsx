@@ -1,13 +1,15 @@
-// local modules
+// Local Modules
+import { useMutation } from "@tanstack/react-query";
 import { SignInSchema, type SignInFieldValues } from "@minidfs/schemas";
+import { useSignInAction } from "@/pages/sign-in/actions/use-sign-up-action";
 
-// packages
+// Packages
 import { cn } from "cn";
 import { Link, useNavigate } from "react-router-dom";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
-// components
+// Components
 import {
   Card,
   CardContent,
@@ -22,30 +24,9 @@ import {
   FieldGroup,
   FieldLabel,
 } from "@/components/ui/field";
+import { toast } from "@/components/ui/toast";
 import { Input } from "@/components/ui/input";
 import { Button, buttonVariants } from "@/components/ui/button";
-import { useMutation } from "@tanstack/react-query";
-import { authClient } from "@/lib/auth-client";
-import { toast } from "@/components/ui/toast";
-
-// actions
-export const signInAction = async (payload: SignInFieldValues) => {
-  const parsed = SignInSchema.safeParse(payload);
-
-  if (!parsed.success) {
-    throw new Error(parsed.error.issues[0]?.message ?? "Not a valid input.");
-  }
-
-  const { email, password } = parsed.data;
-
-  const res = await authClient.signIn.email({
-    email: email,
-    password: password,
-    rememberMe: true,
-    callbackURL: "/dashboard",
-  });
-  return res;
-};
 
 export default function SignIn() {
   const navigate = useNavigate();
@@ -60,7 +41,7 @@ export default function SignIn() {
 
   const mutation = useMutation({
     mutationKey: ["sign-in-mutation-key"],
-    mutationFn: signInAction,
+    mutationFn: useSignInAction,
     onSuccess: () => {
       toast.add({
         title: "SUCCESS!",

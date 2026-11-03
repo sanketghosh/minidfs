@@ -1,9 +1,13 @@
-import { buttonVariants } from "@/components/ui/button";
-import { useSessionStore } from "@/hooks/use-session-store";
-import { authClient } from "@/lib/auth-client";
-import { IconFileShredder } from "@tabler/icons-react";
+// Packages
 import { cn } from "cn";
 import { Link } from "react-router-dom";
+import { IconFileShredder } from "@tabler/icons-react";
+
+// Local Modules
+import { useSessionStore } from "@/hooks/use-session-store";
+
+// Components
+import { buttonVariants } from "@/components/ui/button";
 
 export default function Landing() {
   const { session } = useSessionStore();

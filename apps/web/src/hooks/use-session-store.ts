@@ -1,25 +1,25 @@
 import { create } from "zustand";
 
-// Local modules
+// Local Modules
 import { authClient } from "@/lib/auth-client";
 import type { LoggedInUserType, SessionType } from "@/types";
 
-type SessionState = {
+export interface SessionState {
   user_data: LoggedInUserType | null;
   session: SessionType | null;
   loading: boolean;
   error: string | null;
   fetchSession: () => Promise<void>;
   clearSession: () => void;
-};
+}
 
-export const useSessionStore = create<SessionState>()((set) => ({
+export const useSessionStore = create<SessionState>((set) => ({
   user_data: null,
   session: null,
   loading: true,
   error: null,
 
-  fetchSession: async () => {
+  fetchSession: async (): Promise<void> => {
     set({ loading: true, error: null });
 
     try {
@@ -54,7 +54,7 @@ export const useSessionStore = create<SessionState>()((set) => ({
     }
   },
 
-  clearSession: () => {
+  clearSession: (): void => {
     set({
       user_data: null,
       session: null,

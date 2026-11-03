@@ -1,8 +1,8 @@
-// packages
+// Packages
 import { type JSX } from "react";
 import { Navigate } from "react-router-dom";
 
-// local modules
+// Local Modules
 import { useSessionStore } from "@/hooks/use-session-store";
 
 export function PublicRoute({ children }: { children: JSX.Element }) {
