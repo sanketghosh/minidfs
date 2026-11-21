@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/sidebar";
 import { Nav } from "@/components/shared/nav";
 import { NavUser } from "@/components/shared/nav-user";
+import { Link } from "react-router-dom";
 
 const data = {
   user: {
@@ -36,7 +37,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
             <SidebarMenuButton
               size="lg"
               render={
-                <a href="#">
+                <Link to="/dashboard">
                   <div className="bg-sidebar-primary text-sidebar-primary-foreground flex aspect-square size-8 items-center justify-center rounded-sm">
                     <IconFileShredder className="size-5" />
                   </div>
@@ -46,7 +47,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                       Distributed Storage
                     </span>
                   </div>
-                </a>
+                </Link>
               }
             ></SidebarMenuButton>
           </SidebarMenuItem>

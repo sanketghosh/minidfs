@@ -38,7 +38,7 @@ export default function Landing() {
         {!session ? (
           <div>
             <Link
-              to={"/sign-up"}
+              to={"/auth/sign-up"}
               className={cn(
                 buttonVariants({
                   size: "default",
@@ -49,7 +49,7 @@ export default function Landing() {
               Sign Up
             </Link>
             <Link
-              to={"/sign-in"}
+              to={"/auth/sign-in"}
               className={cn(
                 buttonVariants({
                   size: "default",

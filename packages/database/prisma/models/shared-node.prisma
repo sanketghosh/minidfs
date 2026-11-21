@@ -1,0 +1,25 @@
+model StorageNode {
+    id       String @id @default(cuid())
+    name     String @unique
+    endpoint String @unique
+
+    status        StorageNodeStatus @default(OFFLINE)
+    lastHeartbeat DateTime
+
+    shards Shard[]
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    @@index([status])
+    @@schema("dfs")
+}
+
+enum StorageNodeStatus {
+    ONLINE
+    OFFLINE
+    DEGRADED
+    MAINTENANCE
+
+    @@schema("dfs")
+}

@@ -1,0 +1,31 @@
+model Shard {
+    id String @id @default(cuid())
+
+    shardIndex Int
+    type       ShardType
+
+    storageKey String
+    checksum   String
+    size       BigInt
+
+    stripe   Stripe @relation(fields: [stripeId], references: [id], onDelete: Cascade)
+    stripeId String
+
+    node   StorageNode? @relation(fields: [nodeId], references: [id], onDelete: SetNull)
+    nodeId String?
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    @@unique([stripeId, shardIndex])
+    @@index([nodeId])
+    @@index([stripeId])
+    @@schema("dfs")
+}
+
+enum ShardType {
+    DATA
+    PARITY
+
+    @@schema("dfs")
+}

@@ -1,0 +1,19 @@
+model File {
+    id String @id @default(cuid())
+
+    name     String
+    size     BigInt
+    mimeType String
+    checksum String
+    status   String
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    stripes Stripe[]
+
+    user   User   @relation(fields: [userId], references: [id])
+    userId String
+
+    @@schema("dfs")
+}

@@ -1,0 +1,13 @@
+model Stripe {
+    id           String @id @default(cuid())
+    stripeIndex  Int
+    originalSize Int
+
+    file   File   @relation(fields: [fileId], references: [id], onDelete: Cascade)
+    fileId String
+
+    shards Shard[]
+
+    @@unique([fileId, stripeIndex])
+    @@schema("dfs")
+}

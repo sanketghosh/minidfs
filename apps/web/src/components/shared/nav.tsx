@@ -13,6 +13,7 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
 
+// Nav Links
 const nav = [
   {
     title: "Dashboard",
@@ -21,7 +22,7 @@ const nav = [
   },
   {
     title: "Upload",
-    url: "#",
+    url: "/upload",
     icon: IconCloudUp,
   },
 ];

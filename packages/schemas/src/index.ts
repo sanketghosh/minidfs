@@ -24,6 +24,11 @@ import {
   type RevokeSessionValues,
 } from "./lib/revoke-session.schema";
 
+import {
+  StorageConfigSchema,
+  type StorageConfigValues,
+} from "./lib/storage.schema";
+
 export {
   // auth
   type SignInFieldValues,
@@ -46,4 +51,8 @@ export {
   // revoke session
   RevokeSessionSchema,
   type RevokeSessionValues,
+
+  // storage
+  StorageConfigSchema,
+  type StorageConfigValues,
 };
