@@ -1,0 +1,18 @@
+{
+  "name": "@minidfs/files",
+  "module": "src/index.ts",
+  "type": "module",
+  "private": true,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@minidfs/database": "workspace:*",
+    "@minidfs/erasure": "workspace:*",
+    "@minidfs/storage": "workspace:*",
+    "@minidfs/schemas": "workspace:*"
+  }
+}

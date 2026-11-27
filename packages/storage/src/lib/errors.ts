@@ -34,7 +34,7 @@ export class ObjectNotFoundError extends StorageError {
 export class ObjectUploadError extends StorageError {
   constructor(key: string, options?: ErrorOptions) {
     super(`Failed to upload object ${key}.`, options);
-    this.name = "ObjectNotFoundError";
+    this.name = "ObjectUploadError";
   }
 }
 

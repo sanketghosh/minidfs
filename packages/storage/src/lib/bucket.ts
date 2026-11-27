@@ -4,13 +4,9 @@ import {
   HeadBucketCommand,
   S3ServiceException,
 } from "@aws-sdk/client-s3";
-import dotenv from "dotenv";
-
 // Local Modules
 import { storageClient, storageMetadata } from "./client";
 import type { ReturnMessage } from "../types";
-
-dotenv.config();
 
 const { bucket: BUCKET_NAME } = storageMetadata;
 // check whether a bucket exists
@@ -30,7 +26,7 @@ export async function checkBucketExists(
     };
   } catch (error) {
     const statusCode = (error as S3ServiceException)?.$metadata?.httpStatusCode;
-    if (statusCode === 400) {
+    if (statusCode === 400 || statusCode === 404) {
       return {
         success: false,
         statusCode: 400,
@@ -46,7 +42,7 @@ export async function ensureBucket(
   bucketName: string = BUCKET_NAME,
 ): Promise<void> {
   const exists = await checkBucketExists(bucketName);
-  if (exists) {
+  if (exists.success) {
     return;
   }
 
@@ -60,7 +56,7 @@ export async function ensureBucket(
     // another process might have created the bucket concurrently
     const existsNow = await checkBucketExists(bucketName);
 
-    if (existsNow) {
+    if (existsNow.success) {
       return;
     }
     throw error;

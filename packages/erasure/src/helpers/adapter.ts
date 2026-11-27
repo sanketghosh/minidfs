@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+
 import { ReedSolomonErasure } from "@digitaldefiance/reed-solomon-erasure.wasm";
 
 import {
@@ -7,30 +9,36 @@ import {
   ShardSizeMismatchError,
 } from "./errors.ts";
 
-type ReedSolomonEngine = Awaited<
-  ReturnType<typeof ReedSolomonErasure.fromCurrentDirectory>
->;
+type ReedSolomonEngine = ReedSolomonErasure;
 
-let enginePromise: Promise<ReedSolomonEngine> | undefined;
+let wasmBytesPromise: Promise<Uint8Array> | undefined;
 
-/**
- * Initializes the WASM engine once and reuses it.
- */
-async function getEngine(): Promise<ReedSolomonEngine> {
-  if (!enginePromise) {
-    enginePromise = ReedSolomonErasure.fromCurrentDirectory().catch(
-      (error: unknown) => {
-        enginePromise = undefined;
-        throw new ReconstructionError(
-          `Failed to initialize Reed-Solomon engine: ${
-            error instanceof Error ? error.message : String(error)
-          }`,
-        );
-      },
-    );
+function loadWasmBytes(): Promise<Uint8Array> {
+  if (!wasmBytesPromise) {
+    wasmBytesPromise = readFile(
+      new URL(
+        "../../node_modules/@digitaldefiance/reed-solomon-erasure.wasm/dist/reed_solomon_erasure_bg.wasm",
+        import.meta.url,
+      ),
+    ).catch((error: unknown) => {
+      wasmBytesPromise = undefined;
+      throw new ReconstructionError(
+        `Failed to load Reed-Solomon WASM binary: ${
+          error instanceof Error ? error.message : String(error)
+        }`,
+      );
+    });
   }
 
-  return enginePromise;
+  return wasmBytesPromise;
+}
+
+/**
+ * Creates a fresh engine per operation. The WASM module keeps mutation state,
+ * so reusing one instance across encodes/reconstructs corrupts later calls.
+ */
+async function createEngine(): Promise<ReedSolomonEngine> {
+  return ReedSolomonErasure.fromBytes(await loadWasmBytes());
 }
 
 /**
@@ -71,7 +79,7 @@ export async function encodeShards(
     throw new InvalidShardError("Total number of shards cannot exceed 255.");
   }
 
-  const engine = await getEngine();
+  const engine = await createEngine();
 
   const buffer = new Uint8Array(shardSize * totalShards);
 
@@ -147,7 +155,7 @@ export async function reconstructDataShards(
     }
   }
 
-  const engine = await getEngine();
+  const engine = await createEngine();
 
   const buffer = new Uint8Array(shardSize * totalShards);
 

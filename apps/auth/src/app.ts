@@ -7,6 +7,7 @@ import { toNodeHandler } from "better-auth/node";
 
 // local modules
 import { auth } from "@/lib/auth";
+import filesRoute from "@/modules/files/files.route";
 import healthCheck from "@/modules/healthcheck/healthcheck.route";
 
 dotenv.config();
@@ -33,5 +34,8 @@ app.use("/api/auth", healthCheck);
 app.all("/api/auth/*splat", toNodeHandler(auth));
 
 app.use(express.json());
+
+// File routes
+app.use("/api/files", filesRoute);
 
 export default app;

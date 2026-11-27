@@ -8,8 +8,8 @@ import {
   StorageConfigSchema,
 } from "@minidfs/schemas";
 
-// Load environment variables from .env file
-dotenv.config();
+// Load this package's .env regardless of the process working directory.
+dotenv.config({ path: new URL("../../.env", import.meta.url).pathname });
 
 // Loads and validates storage environment variables
 // Throws a Zod validation error if the configuration is invalid
@@ -23,15 +23,16 @@ function loadStorageConfig(): StorageConfigValues {
  * @returns The default bucket name and presigned URL expiration time
  */
 export function getStorageMetadata(config: StorageConfigValues): {
+  endpoint: StorageConfigValues["RUSTFS_ENDPOINT"];
   bucket: StorageConfigValues["RUSTFS_BUCKET"];
   presignedURLTTL: StorageConfigValues["RUSTFS_PRESIGNED_URL_TTL_SECONDS"];
+  maxUploadSizeBytes: StorageConfigValues["MAX_UPLOAD_SIZE_BYTES"];
 } {
-  const bucket = config.RUSTFS_BUCKET;
-  const presignedURLTTL = config.RUSTFS_PRESIGNED_URL_TTL_SECONDS;
-
   return {
-    bucket,
-    presignedURLTTL,
+    endpoint: config.RUSTFS_ENDPOINT,
+    bucket: config.RUSTFS_BUCKET,
+    presignedURLTTL: config.RUSTFS_PRESIGNED_URL_TTL_SECONDS,
+    maxUploadSizeBytes: config.MAX_UPLOAD_SIZE_BYTES,
   };
 }
 
@@ -46,7 +47,7 @@ export function createStorageConfig(config: StorageConfigValues): S3Client {
     region: config.RUSTFS_REGION,
     // credenrials used to autheticate requests with RustFS
     credentials: {
-      accessKeyId: config.RUSTFS_ACCESS_KEY,
+      accessKeyId: config.RUSTFS_ACCESS_KEY_ID,
       secretAccessKey: config.RUSTFS_SECRET_ACCESS_KEY,
     },
     // Enables path-style URLs, which are commonly required by self-hosted S3-compatible services

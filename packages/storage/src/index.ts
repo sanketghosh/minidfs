@@ -30,6 +30,8 @@ import type {
   StorageConfig,
   UploadOptions,
   UploadResult,
+  UploadFileOptions,
+  UploadFileResult,
 } from "./types";
 
 // export functions
@@ -75,4 +77,6 @@ export type {
   StorageConfig,
   UploadOptions,
   UploadResult,
+  UploadFileOptions,
+  UploadFileResult,
 };

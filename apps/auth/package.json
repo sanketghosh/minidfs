@@ -8,19 +8,21 @@
     ".": "./src/index.ts"
   },
   "scripts": {
-    "dev": "bun --hot --env-file=../../packages/auth/.env src/index.ts",
-    "start": "bun --env-file=../../packages/auth/.env src/index.ts",
+    "dev": "bun --hot --env-file=./.env src/index.ts",
+    "start": "bun --env-file=./.env src/index.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@minidfs/database": "workspace:*",
+    "@minidfs/files": "workspace:*",
+    "@minidfs/helpers": "workspace:*",
+    "@minidfs/storage": "workspace:*",
     "better-auth": "^1.7.7",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.6",
     "dotenv": "^18.0.6",
     "express": "^5.2.1",
-    "morgan": "^1.12.1",
-    "@minidfs/database": "workspace:*",
-    "@minidfs/helpers": "workspace:*"
+    "morgan": "^1.12.1"
   },
   "devDependencies": {
     "@types/cookie-parser": "^1.4.10",

@@ -8,7 +8,16 @@ import { createBrowserRouter, RouterProvider } from "react-router-dom";
 // Components/Pages/Layouts
 import { AuthLayout, MainLayout } from "@/layouts";
 import { PublicRoute } from "@/components/route-guards/public-route";
-import { Dashboard, Landing, Profile, SignIn, SignUp } from "@/pages";
+import {
+  Dashboard,
+  Landing,
+  Profile,
+  SignIn,
+  SignUp,
+  Starred,
+  Storage,
+  Upload,
+} from "@/pages";
 import { ProtectedRoute } from "@/components/route-guards/protected-route";
 
 export default function App() {
@@ -61,6 +70,18 @@ export default function App() {
         {
           path: "/profile",
           element: <Profile />,
+        },
+        {
+          path: "/storage",
+          element: <Storage />,
+        },
+        {
+          path: "/starred",
+          element: <Starred />,
+        },
+        {
+          path: "/upload",
+          element: <Upload />,
         },
       ],
     },

@@ -29,6 +29,7 @@ export function NavUser({
       <SidebarMenuItem>
         <SidebarMenuButton
           size="lg"
+          variant="outline"
           className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
           render={
             <Link to={"/profile"}>

@@ -1,7 +1,13 @@
 // Packages
+import {
+  IconCloudUp,
+  IconDatabase,
+  IconFolder,
+  IconLayout,
+  IconStar,
+} from "@tabler/icons-react";
 import * as React from "react";
 import { Link } from "react-router-dom";
-import { IconCloudUp, IconLayout } from "@tabler/icons-react";
 
 // Components
 import {
@@ -21,9 +27,19 @@ const nav = [
     icon: IconLayout,
   },
   {
+    title: "Storage",
+    url: "/storage",
+    icon: IconDatabase,
+  },
+  {
     title: "Upload",
     url: "/upload",
     icon: IconCloudUp,
+  },
+  {
+    title: "Starred",
+    url: "/starred",
+    icon: IconStar,
   },
 ];
 
@@ -34,7 +50,7 @@ export function Nav({
     <SidebarGroup {...props}>
       <SidebarGroupLabel>Platform</SidebarGroupLabel>
       <SidebarGroupContent>
-        <SidebarMenu className="space-y-1">
+        <SidebarMenu className="space-y-1.5">
           {nav.map((item) => (
             <SidebarMenuItem key={item.title}>
               <SidebarMenuButton

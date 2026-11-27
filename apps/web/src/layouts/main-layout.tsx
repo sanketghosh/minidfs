@@ -8,14 +8,15 @@ import {
   SidebarTrigger,
 } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/shared/app-sidebar";
+import { ModeToggle } from "@/components/shared/mode-toggle";
 
 export function MainLayout() {
   return (
     <SidebarProvider>
       <AppSidebar />
       <SidebarInset>
-        <header className="flex h-16 shrink-0 items-center gap-2 border-b">
-          <div className="flex items-center gap-2 px-4">
+        <header className="flex h-14 shrink-0 items-center gap-2">
+          <div className="flex w-full items-center justify-between gap-2 px-4">
             <SidebarTrigger className="-ml-1" />
             {/* <Separator
               orientation="vertical"
@@ -34,9 +35,10 @@ export function MainLayout() {
                 </BreadcrumbItem>
               </BreadcrumbList>
             </Breadcrumb> */}
+            <ModeToggle />
           </div>
         </header>
-        <div className="flex flex-1 flex-col gap-4 p-4">
+        <div className="flex flex-1 flex-col gap-4 px-4 py-2">
           <Outlet />
         </div>
       </SidebarInset>

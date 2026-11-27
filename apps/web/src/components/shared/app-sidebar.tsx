@@ -11,6 +11,7 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
+  SidebarTrigger,
 } from "@/components/ui/sidebar";
 import { Nav } from "@/components/shared/nav";
 import { NavUser } from "@/components/shared/nav-user";

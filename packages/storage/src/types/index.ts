@@ -48,3 +48,18 @@ export type DeleteResult = {
 export type ExistsOptions = {
   key: string;
 };
+
+export type UploadFileOptions = {
+  userId: string;
+  name: string;
+  data: Uint8Array;
+  mimeType?: string;
+};
+
+export type UploadFileResult = {
+  fieldId: string;
+  name: string;
+  size: bigint;
+  checksum: string;
+  status: string;
+};

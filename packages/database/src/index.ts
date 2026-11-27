@@ -1,3 +1,4 @@
-import { prisma } from "@/lib/db";
+import { prisma } from "./lib/db";
+export * from "./generated/prisma/client";
 
 export { prisma };
